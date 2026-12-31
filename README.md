@@ -25,16 +25,13 @@ Production output is written to `dist/leelen-portfolio/browser/`.
 
 ## Deploy
 
-Build with `npm run build`, then publish the contents of `dist/leelen-portfolio/browser/` to a static web host such as Vercel, Netlify, or GitHub Pages. Configure the host to serve `index.html` as the fallback for unknown routes. Add the final public domain before publishing an Open Graph image or sitemap.
+Build with `npm run build`, then publish the contents of `dist/leelen-portfolio/browser/` to a static web host such as Vercel, Netlify, or GitHub Pages. Configure the host to serve `index.html` as the fallback for unknown routes.
 
 ## Before publishing
 
-- The confirmed email address is included in the contact section and draft CV.
-- The original CV PDF is available at `public/Leelen-Nyuysoni-Asheri-CV.pdf`; the text file remains a lightweight fallback.
-- The palette-matched LeeDev logo is available as `public/LeeDev-platform.jpg` and is used in the header, footer and portfolio guide.
-- Add verified LinkedIn or other professional profile links if desired.
-- The text CV is retained as a lightweight fallback; the primary download is the supplied PDF.
-- Add an Open Graph image and sitemap after the deployment domain is known.
-- The supplied DreamLeague repository URL currently returns 404; add its corrected public source URL before linking it here.
-
-Project preview artwork is illustrative, not a screenshot of the live products. Project status labels and links should be checked again before deployment.
+- The confirmed email address is included in the contact section and the CV PDF at `public/Leelen-Nyuysoni-Asheri-CV.pdf`.
+- The palette-matched LeeDev logo is available as `public/LeeDev-platform.jpg` and is used in the header, footer, portfolio guide and social preview.
+- `public/favicon.svg` and `public/sitemap.xml` are included; update `sitemap.xml` if the domain changes.
+- The DreamLeague repository is not public, so the project links only to its live demo. ReKollect's former Vercel URL now returns 404, so only its GitHub repository is linked.
+- J-Store is presented as a pre-launch marketplace with a live preview, not a launched production product.
+- Project preview artwork is illustrative, not a screenshot of the live products. Replace with real screenshots when available.
