@@ -730,7 +730,7 @@ export class App implements AfterViewInit, OnDestroy {
     }
 
     if (/\b(cv|resume|résumé)\b/.test(text)) {
-      return 'There is a downloadable CV near the top of the page. It is a draft based on the details currently provided.';
+      return 'You can download my CV with the Download CV link near the top of the page.';
     }
 
     return 'I don’t have that detail in the portfolio yet. Try asking about a project, his tools, studies, or security interests—or email Leelen at nyuysonileelen@gmail.com.';
