@@ -1,0 +1,420 @@
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="Leelen Nyuysoni Asheri, back to top" (click)="closeMenu()">
+    <img class="wordmark-mark" src="LeeDev-platform.jpg" alt="" />
+    <span class="wordmark-name">LEELEN NYUYSONI ASHERI</span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="primary-navigation"
+    aria-label="Toggle navigation"
+    (click)="toggleMenu()"
+  >
+    <span></span><span></span>
+  </button>
+
+  <nav id="primary-navigation" class="primary-navigation" [class.is-open]="menuOpen()" aria-label="Main navigation">
+    @for (section of sections; track section.id) {
+      <a
+        [href]="'#' + section.id"
+        [class.is-active]="activeSection() === section.id"
+        [attr.aria-current]="activeSection() === section.id ? 'location' : null"
+        (click)="closeMenu()"
+      >{{ section.label }}</a>
+    }
+    <a class="nav-contact" href="#contact" (click)="closeMenu()">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero section-shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> ENGINEERING / IN PROGRESS <span class="eyebrow-index"></span></p>
+      <h1 id="hero-title">Building a feel<br>for <span>how things</span><br>work.</h1>
+      <p class="hero-intro">
+        I’m Leelen Nyuysoni Asheri — a frontend and full-stack developer studying Computer Engineering, with a foundation in networking and a growing focus on application security.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-accent" href="Leelen-Nyuysoni-Asheri-CV.pdf" download>
+          Download CV <span aria-hidden="true">↓</span>
+        </a>
+        <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-note">Computer Engineering · Network Engineering · University of Buea</p>
+    </div>
+
+    <div class="hero-visual" role="img" aria-label="Engineering workspace showing interface, application, network and security layers">
+      <div class="visual-topline"><span>FIELD NOTE / 001</span><span>4.15° N&nbsp; 9.30° E</span></div>
+      <div class="engineering-art" aria-hidden="true">
+        <div class="code-window">
+          <div class="code-window-bar"><span class="preview-dots"><i></i><i></i><i></i></span><span>engineer.ts</span><span>⌁</span></div>
+          <div class="code-lines">
+            <div><span>01</span><code><b>interface</b> System &#123;</code></div>
+            <div><span>02</span><code>&nbsp;&nbsp;software: <em>Web;</em></code></div>
+            <div><span>03</span><code>&nbsp;&nbsp;network: <em>TCP/IP;</em></code></div>
+            <div><span>04</span><code>&nbsp;&nbsp;security: <em>Learning;</em></code></div>
+            <div><span>05</span><code>&#125;</code></div>
+            <div class="code-command"><span>06</span><code><i>$</i> ng build <b>--portfolio</b><span class="cursor-block"></span></code></div>
+          </div>
+        </div>
+        <div class="stack-diagram">
+          <div class="stack-row stack-lime"><span>01</span><strong>FRONTEND</strong><small>Angular · React · TypeScript</small></div>
+          <div class="stack-row"><span>02</span><strong>APPLICATION</strong><small>Node.js · APIs · Supabase</small></div>
+          <div class="stack-row"><span>03</span><strong>NETWORK</strong><small>TCP/IP · Routing · Systems</small></div>
+          <div class="stack-row stack-security"><span>04</span><strong>SECURITY</strong><small>Learning · Testing · Hardening</small></div>
+        </div>
+      </div>
+      <div class="visual-bottomline"><span>UNDERSTAND → DESIGN → BUILD</span><span>© 2026</span></div>
+    </div>
+
+    <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
+    <div class="hero-side-note" aria-hidden="true">AN ENGINEER IN THE MAKING&nbsp; / &nbsp;CAMEROON</div>
+  </section>
+
+  <section id="about" class="about-section section-shell content-section" aria-labelledby="about-title">
+    <div class="section-marker"><span>01</span><span>THE ENGINEER</span></div>
+    <div class="about-grid">
+      <h2 id="about-title">Curiosity is<br>the <em>starting point.</em></h2>
+      <div class="about-copy">
+        <p class="lead-copy">I’m pursuing a B.Eng in Computer Engineering — Network Engineering — at the Faculty of Engineering and Technology, University of Buea.</p>
+        <p>I design and build full-stack applications with Angular, React, TypeScript, Node.js, Supabase and headless CMS platforms. My work connects component-driven interfaces with REST APIs, relational data, browser storage and cloud deployment.</p>
+        <p>I’m strengthening that practical delivery with coursework in TCP/IP, operating systems, systems programming and web security. The result is an engineering approach that follows a system from interface to infrastructure.</p>
+        <div class="about-signoff"><span class="signature-mark">L.</span><span>Learning by making<br>and asking better questions.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise" class="expertise-section section-shell content-section" aria-labelledby="expertise-title">
+    <div class="section-marker"><span>02</span><span>TOOLS & TERRITORY</span></div>
+    <div class="section-heading-row">
+      <h2 id="expertise-title">A toolkit in<br><em>motion.</em></h2>
+      <p>Some tools are already part of my project work. Others are active learning ground. No score bars — just an honest map of where I’m building.</p>
+    </div>
+    <div class="expertise-grid">
+      @for (group of skillGroups; track group.name) {
+        <article class="skill-group">
+          <div class="skill-group-head"><span class="skill-number">{{ group.number }}</span><span class="skill-stage">{{ group.stage }}</span></div>
+          <h3>{{ group.name }}</h3>
+          <p>{{ group.note }}</p>
+          <ul class="skill-list">
+            @for (skill of group.skills; track skill) { <li>{{ skill }}</li> }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="work" class="work-section content-section" aria-labelledby="work-title">
+    <div class="section-shell">
+      <div class="section-marker"><span>03</span><span>SELECTED ENGINEERING WORK</span></div>
+      <div class="work-heading">
+        <div><p class="eyebrow">SEVEN PROJECTS / DIFFERENT QUESTIONS</p><h2 id="work-title">Ideas, made<br><em>tangible.</em></h2></div>
+        <p>Each project is a chance to solve a concrete need, test a part of the stack and turn one more system from a question into working software.</p>
+      </div>
+
+      <div class="project-list">
+        @for (project of projects; track project.number) {
+          <article class="project-card" [class.project-featured]="project.featured" [attr.data-tone]="project.tone">
+            <div class="project-preview" [attr.data-visual]="project.visual" aria-hidden="true">
+              <div class="preview-chrome"><span class="preview-dots"><i></i><i></i><i></i></span><span>{{ project.previewLabel }}</span><span>↗</span></div>
+              @switch (project.visual) {
+                @case ('gallery') {
+                  <div class="gallery-scene">
+                    <div class="gallery-title">still<span> /</span><br>stories</div>
+                    <div class="gallery-grid"><span></span><span></span><span></span><span></span></div>
+                    <span class="scene-caption">A PLACE FOR IMAGES TO LIVE</span>
+                  </div>
+                }
+                @case ('collect') {
+                  <div class="collect-scene">
+                    <span class="scene-kicker">LOCAL CIRCULARITY / 01</span>
+                    <strong>Waste has<br>another route.</strong>
+                    <div class="collect-route"><span>HOUSEHOLD</span><b>→</b><span>COLLECTOR</span><b>→</b><span>REUSE</span></div>
+                  </div>
+                }
+                @case ('football') {
+                  <div class="football-scene">
+                    <span class="scene-kicker">YOUTH LEAGUE / MATCHDAY</span>
+                    <div class="scoreline"><span>U17</span><b>02 <i>:</i> 01</b><span>FT</span></div>
+                    <div class="field-lines"><span></span><i></i><b></b></div>
+                    <span class="scene-caption">A PLACE FOR THE NEXT FIXTURE</span>
+                  </div>
+                }
+                @case ('care') {
+                  <div class="care-scene">
+                    <span class="scene-kicker">MAMACARE / FOLLOW-UP</span>
+                    <strong>Care, between<br>appointments.</strong>
+                    <div class="care-reminder"><span class="reminder-dot"></span><span>Next check-in<br><b>A gentle reminder</b></span><span>↗</span></div>
+                  </div>
+                }
+                @case ('agriculture') {
+                  <div class="agri-scene">
+                    <span class="scene-kicker">FIELD GUIDE / FR — EN</span>
+                    <div class="leaf-shape"></div>
+                    <strong>Grow with<br>knowledge.</strong>
+                    <span class="agri-label">CROP NOTES&nbsp;&nbsp; / &nbsp;&nbsp;01</span>
+                  </div>
+                }
+                @case ('store') {
+                  <div class="store-scene">
+                    <span class="scene-kicker">J-STORE / COMMERCE CONCEPT</span>
+                    <strong>Made for<br>local trade.</strong>
+                    <div class="payment-tags"><span>MTN MoMo</span><span>Orange Money</span><span>ESCROW</span></div>
+                  </div>
+                }
+                @case ('music') {
+                  <div class="music-scene">
+                    <span class="scene-kicker">MUZIC / LOCAL-FIRST PLAYER</span>
+                    <div class="record-art"><span></span></div>
+                    <div class="music-info"><strong>Your music,<br>your terms.</strong><span>PERSONAL LIBRARY / ON DEVICE</span></div>
+                    <div class="music-controls"><span>IMPORT TRACKS</span><i></i><b>LOCAL</b><span>NO CLOUD</span></div>
+                  </div>
+                }
+              }
+              <span class="preview-index">{{ project.number }}</span>
+            </div>
+            <div class="project-info">
+              <div class="project-topline"><span>{{ project.number }} / {{ project.category }}</span><span class="project-status" [class.status-live]="project.status === 'LIVE'">{{ project.status }}</span></div>
+              <h3>{{ project.name }}</h3>
+              <p class="project-summary">{{ project.summary }}</p>
+              <div class="project-story">
+                <div><span class="story-label">THE QUESTION</span><p>{{ project.problem }}</p></div>
+                <div><span class="story-label">PROJECT FOCUS</span><p>{{ project.focus }}</p></div>
+              </div>
+              <ul class="tech-list" aria-label="Technologies">
+                @for (tech of project.technologies; track tech) { <li>{{ tech }}</li> }
+              </ul>
+              <div class="project-links">
+                <button type="button" class="project-detail-button" (click)="openProject(project)">View build details <span aria-hidden="true">↗</span></button>
+                @if (project.live) { <a [href]="project.live" target="_blank" rel="noopener noreferrer">{{ project.liveLabel ?? 'Visit live project' }} <span aria-hidden="true">↗</span></a> }
+                @if (project.github) { <a [href]="project.github" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a> }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <p class="project-footnote"><span>↳</span> Project visuals are original interface studies, not product screenshots. Status labels reflect the work described in each project.</p>
+    </div>
+  </section>
+
+  <section id="journey" class="journey-section section-shell content-section" aria-labelledby="journey-title">
+    <div class="section-marker"><span>04</span><span>THE JOURNEY SO FAR</span></div>
+    <div class="journey-layout">
+      <div class="journey-intro"><h2 id="journey-title">Learning is<br>a <em>practice.</em></h2><p>A record of learning, showing up and making the next thing.</p></div>
+      <ol class="timeline">
+        @for (item of journey; track item.title) {
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-meta"><span>{{ item.kind }}</span><span>{{ item.when }}</span></div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+    <p class="journey-note">Events and training are shared as learning experiences, not professional certifications.</p>
+  </section>
+
+  <section id="perspective" class="perspective-section content-section" aria-labelledby="perspective-title">
+    <div class="section-shell perspective-inner">
+      <div class="section-marker"><span>05</span><span>BEYOND THE CODE</span></div>
+      <div class="perspective-copy">
+        <p class="eyebrow">A WAY OF LOOKING</p>
+        <h2 id="perspective-title">Follow the<br><em>connections.</em></h2>
+        <p>When I explore a new tool, I want to know what it depends on and what depends on it. That systems view carries from building interfaces to studying networks — and it’s shaping the questions I’m beginning to ask about security.</p>
+        <a class="text-link" href="#future">Where I’m headed <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="perspective-graphic engineering-map" aria-hidden="true">
+        <div class="map-topline"><span>NETWORK TOPOLOGY</span><span>LAN / ROUTING / SERVICES</span></div>
+        <svg class="topology-connections" viewBox="0 0 440 440" preserveAspectRatio="none">
+          <path d="M136 164H158V220H167M136 278H158V220M273 220H294V164H304M273 220H294V278H304" />
+          <circle cx="158" cy="220" r="3" />
+          <circle cx="294" cy="220" r="3" />
+        </svg>
+        <div class="topology-node node-device-one"><span>01</span><strong>LAPTOP</strong><small>Client device</small></div>
+        <div class="topology-node node-device-two"><span>02</span><strong>MOBILE</strong><small>Wireless client</small></div>
+        <div class="topology-node node-router"><span>03</span><strong>ROUTER</strong><small>Gateway</small></div>
+        <div class="topology-node node-service-one"><span>04</span><strong>SERVER</strong><small>Web services</small></div>
+        <div class="topology-node node-service-two"><span>05</span><strong>DNS / DHCP</strong><small>Network services</small></div>
+        <div class="topology-status"><span></span> NETWORKING / LEARNING</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="future" class="future-section section-shell content-section" aria-labelledby="future-title">
+    <div class="section-marker"><span>06</span><span>NEXT / IN PROGRESS</span></div>
+    <div class="future-layout">
+      <h2 id="future-title">The next<br>systems to<br><em>understand.</em></h2>
+      <div class="future-copy">
+        <p class="lead-copy">I’m building toward a deeper understanding of how software, networks and security meet.</p>
+        <p>Network Engineering and Software Engineering are my current foundations. I’m actively learning about Cybersecurity, with Web Application Security and Penetration Testing as areas I hope to specialize in over time.</p>
+        <div class="direction-list">
+          <span>NETWORK ENGINEERING</span><span>SOFTWARE ENGINEERING</span><span>WEB APPLICATION SECURITY</span><span>PENETRATION TESTING / LEARNING</span>
+        </div>
+        <p class="future-disclaimer"><span class="status-dot"></span> An evolving direction — not a claim of professional security practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section content-section" aria-labelledby="contact-title">
+    <div class="section-shell">
+      <div class="section-marker"><span>07</span><span>CONTACT / OPEN CHANNEL</span></div>
+      <div class="contact-layout">
+        <div><p class="eyebrow">HAVE A QUESTION, IDEA OR OPPORTUNITY?</p><h2 id="contact-title">Let’s make<br><em>something matter.</em></h2></div>
+        <div class="contact-details">
+          <p>I’m open to thoughtful conversations about engineering, learning and projects with a practical purpose.</p>
+          <div class="contact-placeholder">
+            <span>EMAIL</span>
+            <a href="mailto:nyuysonileelen@gmail.com">nyuysonileelen@gmail.com</a>
+            <button type="button" class="copy-email" (click)="copyEmail()" [attr.aria-label]="emailCopied() ? 'Email copied' : 'Copy email address'">
+              {{ emailCopied() ? 'COPIED ✓' : 'COPY' }}
+            </button>
+          </div>
+          <nav class="social-links" aria-label="Social profiles">
+            <a href="https://wa.me/237651092687" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <span class="social-mark" aria-hidden="true">WA</span><span>WhatsApp</span><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.tiktok.com/@r26695" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <span class="social-mark" aria-hidden="true">TT</span><span>TikTok</span><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/NyuysoniNext-X" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <span class="social-mark" aria-hidden="true">GH</span><span>GitHub</span><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/leelen-nyuysoni-8661bb399" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <span class="social-mark" aria-hidden="true">in</span><span>LinkedIn</span><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <a class="footer-mark" href="#top" aria-label="Back to top"><img src="LeeDev-platform.jpg" alt="" /></a>
+        <span>LEELEN NYUYSONI ASHERI</span>
+        <span>BUILT WITH CURIOSITY · 2026</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+@if (selectedProject(); as project) {
+  <div class="project-modal-backdrop" role="presentation" (click)="closeProject()">
+    <section
+      class="project-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="'project-modal-title-' + project.number"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="project-modal-header">
+        <div>
+          <p class="eyebrow">{{ project.number }} / {{ project.category }}</p>
+          <h2 [id]="'project-modal-title-' + project.number">{{ project.name }}</h2>
+        </div>
+        <button type="button" class="project-modal-close" aria-label="Close project details" (click)="closeProject()">×</button>
+      </header>
+
+      <div class="project-modal-body">
+        <div class="project-modal-summary">
+          <p class="project-modal-status">{{ project.status }}</p>
+          <p class="lead-copy">{{ project.summary }}</p>
+          <p>{{ project.focus }}</p>
+        </div>
+
+        <div class="project-modal-details">
+          <section>
+            <p class="story-label">WHAT SHAPED THE BUILD</p>
+            <ul class="project-highlight-list">
+              @for (highlight of project.highlights ?? []; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          </section>
+          <section>
+            <p class="story-label">BUILD ARCHITECTURE</p>
+            <ol class="project-architecture-list">
+              @for (detail of project.architecture ?? []; track detail) {
+                <li>{{ detail }}</li>
+              }
+            </ol>
+          </section>
+        </div>
+
+        <div class="project-modal-footer">
+          <ul class="tech-list" aria-label="Technologies used">
+            @for (tech of project.technologies; track tech) { <li>{{ tech }}</li> }
+          </ul>
+          <div class="project-links">
+            @if (project.live) { <a [href]="project.live" target="_blank" rel="noopener noreferrer">{{ project.liveLabel ?? 'Visit live project' }} <span aria-hidden="true">↗</span></a> }
+            @if (project.github) { <a [href]="project.github" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a> }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+}
+
+<aside class="portfolio-chat" aria-label="Interactive portfolio guide">
+  @if (chatOpen()) {
+    <section class="chat-panel" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <div class="chat-avatar" aria-hidden="true"><img src="LeeDev-platform.jpg" alt="" /></div>
+        <div class="chat-heading">
+          <h2 id="chat-title">Portfolio guide</h2>
+          <p><span></span> READY TO HELP</p>
+        </div>
+        <button class="chat-close" type="button" aria-label="Close conversation panel" (click)="toggleChat()">×</button>
+      </header>
+
+      <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+        @for (message of chatMessages(); track $index) {
+          <div class="chat-message" [class.visitor-message]="message.sender === 'visitor'">
+            @if (message.sender === 'guide') { <span class="message-label">PORTFOLIO GUIDE</span> }
+            <p>{{ message.text }}</p>
+          </div>
+        }
+      </div>
+
+      @if (chatMessages().length === 1) {
+        <div class="chat-suggestions" aria-label="Suggested questions">
+          @for (question of suggestedQuestions; track question) {
+            <button type="button" (click)="sendChatMessage(undefined, question)">{{ question }}</button>
+          }
+        </div>
+      }
+
+      <form class="chat-form" (submit)="sendChatMessage($event)">
+        <label class="visually-hidden" for="portfolio-question">Ask a question about the portfolio</label>
+        <input
+          id="portfolio-question"
+          type="text"
+          maxlength="280"
+          autocomplete="off"
+          [value]="chatInput()"
+          (input)="updateChatInput($event)"
+          placeholder="Ask about projects, tools…"
+        />
+        <button type="submit" [disabled]="!chatInput().trim()" aria-label="Send question">↑</button>
+      </form>
+      <p class="chat-disclaimer">Answers come from this portfolio · No message is sent or stored</p>
+    </section>
+  }
+
+  <button
+    class="chat-launcher"
+    type="button"
+    [attr.aria-expanded]="chatOpen()"
+    [attr.aria-label]="chatOpen() ? 'Hide portfolio guide panel' : 'Open interactive portfolio guide'"
+    (click)="toggleChat()"
+  >
+    @if (chatOpen()) {
+      <span class="launcher-close" aria-hidden="true">×</span>
+    } @else {
+      <span class="launcher-icon" aria-hidden="true">?</span>
+      <span>ASK ABOUT MY WORK</span>
+    }
+  </button>
+</aside>
+
+<canvas #mouseTracker class="mouse-tracker" aria-hidden="true"></canvas>

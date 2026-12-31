@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ink: #11172a;
+  --panel: #1b2640;
+  --accent: #6e91ff;
+  --paper: #f7f3e8;
+  --muted: #adb5c8;
+  --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", sans-serif;
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  scroll-padding-top: 78px;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  margin: 0;
+  min-width: 320px;
+}
+
+body.project-modal-open {
+  overflow: hidden;
+}
+
+body::before {
+  background-image:
+    linear-gradient(rgba(247, 243, 232, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 243, 232, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 45%);
+  pointer-events: none;
+  position: fixed;
+  z-index: 30;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
