@@ -181,7 +181,6 @@ export class App implements AfterViewInit, OnDestroy {
       tone: 'sage',
       technologies: ['HTML', 'CSS', 'JavaScript', 'Supabase'],
       github: 'https://github.com/NyuysoniNext-X/Re-Kollect',
-      live: 'https://re-kollect.vercel.app',
       highlights: ['Persistent pickup tickets', 'Collector assignment workflow', 'Supabase real-time state'],
       architecture: ['Vanilla JavaScript manages the client-side request and status experience.', 'Supabase stores pickup tickets, assignments and status transitions.', 'Zone information organizes collection requests and agent dispatch.'],
     },
@@ -198,7 +197,6 @@ export class App implements AfterViewInit, OnDestroy {
       tone: 'green',
       technologies: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
       live: 'https://dreamleaguefootball.vercel.app',
-      github: 'https://github.com/NyuysoniNext-X/DreamLeague',
       highlights: ['Multi-tenant league isolation', 'Authentication and role controls', 'PostgreSQL row-level security'],
       architecture: ['React and TypeScript provide league administration and public views.', 'Supabase Authentication identifies users and administrative roles.', 'PostgreSQL RLS policies restrict protected writes while public read access remains available.'],
     },
@@ -238,7 +236,7 @@ export class App implements AfterViewInit, OnDestroy {
       number: '06',
       name: 'J-Store',
       category: 'COMMERCE / MARKETPLACE',
-      status: 'COMPLETED · LIVE',
+      status: 'PRE-LAUNCH · LIVE PREVIEW',
       summary: 'A multi-role e-commerce marketplace designed for Cameroon.',
       problem: 'Customers, sellers, admins, delivery agents and partners need coordinated workflows across one marketplace.',
       focus: 'XAF pricing, local payments, carts and checkout, seller verification, inventory, wallets, delivery tracking and role dashboards.',
@@ -310,6 +308,7 @@ export class App implements AfterViewInit, OnDestroy {
   ];
 
   private sectionObserver?: IntersectionObserver;
+  private lastFocusedElement: HTMLElement | null = null;
 
   ngAfterViewInit(): void {
     if (
@@ -588,24 +587,71 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   protected openProject(project: PortfolioProject): void {
+    this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.selectedProject.set(project);
     document.body.classList.add('project-modal-open');
+    window.setTimeout(() => {
+      document.querySelector<HTMLElement>('.project-modal-close')?.focus();
+    });
   }
 
   protected closeProject(): void {
     this.selectedProject.set(null);
     document.body.classList.remove('project-modal-open');
+    this.lastFocusedElement?.focus();
+    this.lastFocusedElement = null;
+  }
+
+  protected trapModalFocus(event: Event): void {
+    if (!(event instanceof KeyboardEvent) || event.key !== 'Tab') {
+      return;
+    }
+
+    const modal = event.currentTarget;
+    if (!(modal instanceof HTMLElement)) {
+      return;
+    }
+
+    const focusable = Array.from(
+      modal.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+
+    if (focusable.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey && (active === first || !modal.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !modal.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   @HostListener('document:keydown.escape')
   protected handleEscape(): void {
     if (this.selectedProject()) {
       this.closeProject();
+    } else if (this.menuOpen()) {
+      this.closeMenu();
     }
   }
 
   protected toggleChat(): void {
     this.chatOpen.update((open) => !open);
+    if (this.chatOpen()) {
+      window.setTimeout(() => {
+        document.getElementById('portfolio-question')?.focus();
+      });
+    }
   }
 
   protected updateChatInput(event: Event): void {
@@ -659,7 +705,7 @@ export class App implements AfterViewInit, OnDestroy {
         return 'GraceValley is a deployed bilingual Angular website for a Cameroon farm, with English and French content, SSR, static assets and Sanity-based news.';
       }
       if (text.includes('j-store')) {
-        return 'J-Store is a completed, deployed multi-role Cameroonian marketplace with storefront, seller operations, payments, inventory, wallets, delivery tracking and role dashboards.';
+        return 'J-Store is a pre-launch, multi-role Cameroonian marketplace covering storefront, seller operations, payments, inventory, wallets, delivery tracking and role dashboards.';
       }
       if (text.includes('muzic')) {
         return 'muZic is a completed local-first music player for importing tracks and keeping a personal library on the device, without a cloud account or database.';
